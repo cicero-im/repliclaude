@@ -1,0 +1,371 @@
+{
+  "metadata": {
+    "paper": "Huygens et al. (2026) PharmacoEconomics",
+    "doi": "10.1007/s40273-026-01604-5",
+    "description": "Cost-effectiveness of rhythm control sequences (AAD vs CA) for AF in the Netherlands",
+    "notes": "All costs in 2024 euros. QALYs discounted at 1.5%/year, costs at 3%/year. PSA: 1000 runs x 5000 patients. Deterministic: 50,000 patients."
+  },
+
+  "model_parameters": {
+    "patient_population": {
+      "mean_age_years": 61.46,
+      "age_sd": 9.82,
+      "pct_female": 32.52,
+      "pct_paroxysmal_af": 71.40,
+      "pct_persistent_af": 28.60,
+      "pct_previous_aad": 0,
+      "pct_previous_ca": 0
+    },
+    "model_settings": {
+      "cycle_length_months": 6,
+      "time_horizon": "lifetime",
+      "max_treatment_lines": 6,
+      "total_sequences": 64,
+      "cost_discount_rate_pct": 3.0,
+      "effect_discount_rate_pct": 1.5,
+      "cost_per_qaly_threshold_eur": 20000,
+      "deterministic_cohort_size": 50000,
+      "psa_runs": 1000,
+      "psa_patients_per_run": 5000,
+      "within_cycle_correction": "Simpson 1/3 rule",
+      "blanking_period_days": 90
+    },
+    "claims_data": {
+      "n_patients": 24286,
+      "mean_followup_years": 2.6,
+      "sd_followup_years": 2.0,
+      "median_followup_years": 2.1,
+      "range_followup_years_min": 0,
+      "range_followup_years_max": 7,
+      "pct_prior_aad_use": 85,
+      "calendar_period": "2017-2023"
+    },
+    "dutch_heart_registration": {
+      "n_patients": 30000,
+      "calendar_period": "2013-2020",
+      "mean_age_years": 61.4,
+      "pct_female": 33,
+      "pct_paroxysmal_af": 71,
+      "pct_conventional_rf": 50.6,
+      "pct_cryoballoon": 36.8,
+      "pct_phased_rf": 12.3
+    },
+    "survival_best_fit": {
+      "first_ca": "Royston-Parmar splines",
+      "second_ca": "Royston-Parmar splines",
+      "third_plus_ca": "log-normal"
+    },
+    "five_year_freedom_from_recurrence_pct": {
+      "first_ca": 61.0,
+      "second_ca": 51.5,
+      "third_plus_ca": 45.3
+    },
+    "mortality": {
+      "af_excess_mortality_hr": 2.01,
+      "thirty_day_mortality_after_ca_pct": 0.05,
+      "background_mortality_year": 2019
+    },
+    "complications_pct_2023": {
+      "cardiac_tamponade": 0.42,
+      "phrenic_nerve_paralysis": 0.40,
+      "vascular_complications": 0.65
+    },
+    "aad_discontinuation_side_effects_pct": {
+      "aad_naive": 12.1,
+      "aad_naive_ci_lower": 6.7,
+      "aad_naive_ci_upper": 20.6,
+      "aad_exposed": 22.5,
+      "aad_exposed_ci_lower": 16.1,
+      "aad_exposed_ci_upper": 30.5
+    },
+    "costs_eur_2024": {
+      "additional_af_symptoms_per_6mo": 979,
+      "aad_per_6mo": 60,
+      "ca_total_cost": 14836
+    },
+    "utilities": {
+      "af_symptom_disutility": 0.068,
+      "af_symptom_disutility_se": 0.023,
+      "af_symptom_disutility_p_value": 0.004,
+      "complication_disutility": 0.1,
+      "complication_disutility_duration_months": 1
+    }
+  },
+
+  "tables": {
+    "table_1": {
+      "caption": "Relative risks of AF recurrence with AADs versus CAs derived from the meta-analysis",
+      "data": {
+        "no_previous_aad_or_ca": {
+          "paroxysmal_af_rr": 1.76,
+          "paroxysmal_af_ci_lower": 1.34,
+          "paroxysmal_af_ci_upper": 2.32,
+          "persistent_af_rr": null,
+          "used_in_model_rr": 1.76,
+          "used_in_model_ci_lower": 1.34,
+          "used_in_model_ci_upper": 2.32
+        },
+        "exposed_to_aad": {
+          "paroxysmal_af_rr": 2.32,
+          "paroxysmal_af_ci_lower": 1.78,
+          "paroxysmal_af_ci_upper": 3.01,
+          "persistent_af_rr": 1.62,
+          "persistent_af_ci_lower": 1.40,
+          "persistent_af_ci_upper": 1.87,
+          "used_in_model_rr": 2.09,
+          "used_in_model_ci_lower": 1.71,
+          "used_in_model_ci_upper": 2.51
+        },
+        "exposed_to_ca": {
+          "paroxysmal_af_rr": 2.12,
+          "paroxysmal_af_ci_lower": 1.61,
+          "paroxysmal_af_ci_upper": 2.80,
+          "persistent_af_rr": null,
+          "used_in_model_rr": 2.12,
+          "used_in_model_ci_lower": 1.61,
+          "used_in_model_ci_upper": 2.80
+        }
+      }
+    },
+    "table_2": {
+      "caption": "Distribution of events indicating recurrence of atrial fibrillation symptoms after catheter ablation",
+      "data": {
+        "after_first_ca": {
+          "total_recurrences_n": 7169,
+          "re_ablation_n": 2403,
+          "re_ablation_pct": 33.5,
+          "his_bundle_ablation_n": 70,
+          "his_bundle_ablation_pct": 0.98,
+          "maze_ablation_n": 67,
+          "maze_ablation_pct": 0.93,
+          "cardioversion_n": 4421,
+          "cardioversion_pct": 61.7,
+          "new_amiodarone_n": 208,
+          "new_amiodarone_pct": 2.9
+        },
+        "after_second_ca": {
+          "total_recurrences_n": 1525,
+          "re_ablation_n": 242,
+          "re_ablation_pct": 15.9,
+          "his_bundle_ablation_n": 47,
+          "his_bundle_ablation_pct": 3.1,
+          "maze_ablation_n": 88,
+          "maze_ablation_pct": 5.8,
+          "cardioversion_n": 1086,
+          "cardioversion_pct": 71.2,
+          "new_amiodarone_n": 62,
+          "new_amiodarone_pct": 4.1
+        },
+        "after_third_plus_ca": {
+          "total_recurrences_n": 205,
+          "re_ablation_n": 26,
+          "re_ablation_pct": 12.7,
+          "his_bundle_ablation_n": 17,
+          "his_bundle_ablation_pct": 8.3,
+          "maze_ablation_n": 8,
+          "maze_ablation_pct": 3.9,
+          "cardioversion_n": 145,
+          "cardioversion_pct": 70.7,
+          "new_amiodarone_n": 8,
+          "new_amiodarone_pct": 4.4
+        }
+      }
+    },
+    "table_3": {
+      "caption": "Patient characteristics of the simulated patient population",
+      "data": {
+        "age_mean": 61.46,
+        "age_sd": 9.82,
+        "pct_female": 32.52,
+        "pct_paroxysmal_af": 71.40,
+        "pct_persistent_af": 28.60,
+        "pct_previous_aad": 0,
+        "pct_previous_ca": 0
+      }
+    },
+    "table_4": {
+      "caption": "Fully incremental analysis of PSA results — base case (all sequences, 58 dominated/extendedly dominated excluded)",
+      "data": {
+        "CA_AAD_AAD_AAD_AAD_AAD": {
+          "societal_costs_eur": 196356,
+          "qaly": 12.31,
+          "incremental_costs_eur": null,
+          "incremental_qalys": null,
+          "icer": null
+        },
+        "CA_AAD_AAD_AAD_CA_CA": {
+          "societal_costs_eur": 197164,
+          "qaly": 12.51,
+          "incremental_costs_eur": 808,
+          "incremental_qalys": 0.203,
+          "icer": 3980
+        },
+        "CA_AAD_AAD_CA_CA_CA": {
+          "societal_costs_eur": 197562,
+          "qaly": 12.54,
+          "incremental_costs_eur": 397,
+          "incremental_qalys": 0.029,
+          "icer": 13721
+        },
+        "CA_AAD_CA_CA_CA_CA": {
+          "societal_costs_eur": 198106,
+          "qaly": 12.55,
+          "incremental_costs_eur": 544,
+          "incremental_qalys": 0.015,
+          "icer": 37439
+        },
+        "CA_CA_CA_CA_CA_CA": {
+          "societal_costs_eur": 198556,
+          "qaly": 12.56,
+          "incremental_costs_eur": 450,
+          "incremental_qalys": 0.011,
+          "icer": 41459
+        }
+      }
+    },
+    "table_5": {
+      "caption": "Fully incremental analysis of PSA results — AAD-first sequences (28 dominated/extendedly dominated excluded)",
+      "data": {
+        "AAD_AAD_AAD_AAD_AAD_CA": {
+          "societal_costs_eur": 201908,
+          "qaly": 12.29,
+          "incremental_costs_eur": null,
+          "incremental_qalys": null,
+          "icer": null
+        },
+        "AAD_AAD_AAD_CA_CA_CA": {
+          "societal_costs_eur": 204051,
+          "qaly": 12.50,
+          "incremental_costs_eur": 2143,
+          "incremental_qalys": 0.204,
+          "icer": 10515
+        },
+        "AAD_CA_AAD_CA_CA_CA": {
+          "societal_costs_eur": 205064,
+          "qaly": 12.53,
+          "incremental_costs_eur": 1013,
+          "incremental_qalys": 0.039,
+          "icer": 26063
+        },
+        "AAD_CA_CA_CA_CA_CA": {
+          "societal_costs_eur": 205621,
+          "qaly": 12.55,
+          "incremental_costs_eur": 558,
+          "incremental_qalys": 0.014,
+          "icer": 39086
+        }
+      }
+    }
+  },
+
+  "key_results": {
+    "life_expectancy": {
+      "discounted_remaining_life_years": 14.78,
+      "undiscounted_remaining_life_years": 17.60,
+      "diagnosis_age": 61
+    },
+    "first_line_ca_vs_aad": {
+      "pct_symptom_free_lifetime_ca": 51.6,
+      "pct_symptom_free_lifetime_aad": 6.9,
+      "mean_time_to_recurrence_ca_years": 10.6,
+      "sd_time_to_recurrence_ca_years": 10.1,
+      "mean_time_to_recurrence_aad_years": 2.4,
+      "sd_time_to_recurrence_aad_years": 2.5,
+      "avg_lifetime_costs_ca_first_eur": 198112,
+      "avg_lifetime_costs_aad_first_eur": 204748,
+      "avg_qalys_ca_first": 12.51,
+      "avg_qalys_aad_first": 12.44
+    },
+    "psa_certainty": {
+      "pct_ca_first_dominates_aad_first": 99.9,
+      "pct_ca_aad_aad_ca_ca_ca_most_ce": 97.5,
+      "pct_aad_aad_aad_ca_ca_ca_most_ce_aad_first": 91.4
+    },
+    "most_cost_effective_sequence_overall": "CA-AAD-AAD-CA-CA-CA",
+    "most_cost_effective_sequence_aad_first": "AAD-AAD-AAD-CA-CA-CA",
+    "validation": {
+      "one_year_reablation_rate_model_pct": 11.1,
+      "one_year_reablation_rate_nhr_pct": 13.8,
+      "multi_state_one_year_reablation_rate_pct": 13.8
+    }
+  },
+
+  "figure_data": {
+    "figure_1_km_number_at_risk": {
+      "first_ca": {
+        "year_0": 24286,
+        "year_2": 11556,
+        "year_4": 5809,
+        "year_6": 1576
+      },
+      "second_ca": {
+        "year_0": 4312,
+        "year_2": 1651,
+        "year_4": 671,
+        "year_6": 64
+      },
+      "third_plus_ca": {
+        "year_0": 564,
+        "year_2": 157,
+        "year_4": 41,
+        "year_6": 0
+      }
+    },
+    "figure_1_km_approximate_values": {
+      "first_ca_2yr_survival_pct": 75,
+      "first_ca_5yr_survival_pct": 60,
+      "second_ca_5yr_survival_pct": 50,
+      "third_plus_ca_4yr_survival_pct": 45,
+      "note": "Approximate values read from figure description; exact values in ESM Table 5"
+    }
+  },
+
+  "contextual_numbers": {
+    "netherlands_af_hospital_visits_2021": 150000,
+    "netherlands_af_costs_2021_eur_million": 219,
+    "ca_share_of_af_costs_eur_million": 71,
+    "ca_share_of_af_costs_pct": 32,
+    "patients_receiving_ca_2021": 5618,
+    "pct_patients_receiving_ca_2021": 3.7,
+    "ca_waiting_time_months": 6,
+    "eq5d_afeqt_correlation": 0.49
+  },
+
+  "scenario_analyses": {
+    "scenario_1": {
+      "description": "Only two cardioversions within 1 year counted as recurrence proxy (instead of every cardioversion)",
+      "finding": "QALYs slightly higher, costs slightly lower, same ranking and conclusions"
+    },
+    "scenario_2": {
+      "description": "All patients assumed AAD-exposed in line 1 (rather than treatment-naive)",
+      "finding": "No significant impact on results; main findings unchanged"
+    },
+    "scenario_3": {
+      "description": "All patients assumed paroxysmal AF",
+      "finding": "Main findings unchanged"
+    },
+    "scenario_4": {
+      "description": "All patients assumed persistent AF",
+      "rr_estimation_method": "Naive persistent AF RR estimated as 1.76 * (1.62/2.32) = 1.23",
+      "finding": "Main findings unchanged"
+    },
+    "scenario_5": {
+      "description": "AF disutility varied from 0.01 to 0.2 in 0.01 increments",
+      "comparison": "CA-AAD-AAD-CA-CA-CA vs AAD-AAD-AAD-CA-CA-CA",
+      "finding": "CA first-line generates more QALYs at lower costs in all comparisons"
+    },
+    "multi_state_scenario": {
+      "description": "Multi-state model incorporating competing risks of death",
+      "deaths_in_multistate": 430,
+      "finding": "Did not alter main cost-effectiveness findings",
+      "mean_recurrence_time_increase_vs_base_years": 2,
+      "freedom_from_recurrence_increase_pct_points": 15,
+      "one_year_reablation_rate_pct": 13.8
+    }
+  },
+
+  "his_bundle_ablation_transition_pct": {
+    "after_first_ca": 1.0,
+    "after_third_plus_ca": 8.3
+  }
+}
