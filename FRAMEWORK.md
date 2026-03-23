@@ -26,7 +26,7 @@ Total human touchpoints: 2-3 for a simple paper, 4+ for a complex one.
 
 ## Roles
 
-**Orchestrator** (Claude Code Opus 4.5, this session):
+**Orchestrator** (Claude Code, this session):
 - Reads this document as its operating manual
 - Launches sub-agents via Task tool: "read `templates/X.md`, then do the work"
 - Surfaces key findings in chat — the human responds in chat, not by editing files

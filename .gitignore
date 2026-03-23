@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 .DS_Store
 .env
+
+# The paper PDF — users drop this in locally; don't track copyrighted material
+publication.pdf
