@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-extract_pdf.py — Programmatic PDF decomposition for REPLIC-AI.
+extract_pdf.py — Programmatic PDF decomposition for repliclaude.
 
 Extracts text, tables, and images from a PDF into structured files
 that sub-agents can read and process.

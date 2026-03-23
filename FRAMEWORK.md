@@ -1,4 +1,4 @@
-# REPLIC-AI v2
+# repliclaude
 
 A framework for using AI to replicate published scientific papers. Three phases, minimal ceremony, conversational interaction.
 
@@ -7,7 +7,7 @@ A framework for using AI to replicate published scientific papers. Three phases,
 ## How It Works
 
 ```
- PAPER (PDF)
+ PAPER (PDF or markdown)
      │
      ▼
  [1] UNDERSTAND ──→ brief.md + targets.json
@@ -39,7 +39,7 @@ Total human touchpoints: 2-3 for a simple paper, 4+ for a complex one.
 - Never manage transitions or interact with the human
 
 **Human**:
-- Drops a PDF and says "replicate this"
+- Provides a paper (PDF or markdown) and says "replicate this"
 - Responds to orchestrator questions in chat
 - Reviews the final report
 - Edits and publishes
@@ -48,11 +48,11 @@ Total human touchpoints: 2-3 for a simple paper, 4+ for a complex one.
 
 ## Phase 1: UNDERSTAND
 
-**What happens:** Sub-agent reads the Gemini-extracted PDF content and produces a structured understanding of the paper.
+**What happens:** Sub-agent reads the extracted paper content and produces a structured understanding of the paper.
 
 **Inputs:**
-- `understand/extraction.md` (produced by `tools/extract_pdf_gemini.py` before this phase)
-- The original PDF (for visual verification of figures/tables if needed)
+- `understand/extraction.md` (produced before this phase — see CLAUDE.md for extraction options: Gemini, local pymupdf, or user-provided markdown)
+- The original PDF if available (for visual verification of figures/tables)
 
 **Outputs:**
 - `understand/brief.md` — single file containing: metadata, research logic chain (context → questions → methods → data → results → conclusions), data sources with URLs, assumptions with defaults, reproducibility flags. This replaces 5 separate v1 files.
@@ -256,7 +256,7 @@ The orchestrator calls these at natural breakpoints. The human never touches git
 
 `replic.py status` output:
 ```
-REPLIC-AI Status
+repliclaude status
   understand    COMPLETE (2026-01-30)
   replicate     IN PROGRESS (3 checkpoints)
   report        PENDING
@@ -277,7 +277,9 @@ No formal mechanism. Just:
 ## Tooling
 
 - **Language:** Python. All code in `.venv`. Use `bash tools/run.sh script.py` — never bare `python3` or `pip3`.
-- **PDF extraction:** `tools/extract_pdf_gemini.py` — sends PDF to Gemini, returns structured markdown.
+- **PDF extraction (best):** `tools/extract_pdf_gemini.py` — sends PDF to Gemini, returns structured markdown. Requires `GEMINI_API_KEY` in `.env`.
+- **PDF extraction (fallback):** `tools/extract_pdf.py` — local extraction via pymupdf/pdfplumber. No API key needed. Good text and tables, less semantic understanding.
+- **Markdown input:** Users can also provide pre-extracted paper content directly as markdown.
 - **Git:** `replic.py` — lightweight checkpoint/tag/status tool.
 
 ---
