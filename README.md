@@ -1,6 +1,6 @@
 # repliclaude
 
-AI-powered scientific paper replication. Give it a paper, get a replication report.
+AI-powered scientific paper replication. Provide a paper, get a replication report.
 
 Built for [Claude Code](https://docs.anthropic.com/en/docs/claude-code). Three phases: **Understand** → **Replicate** → **Synthesize**.
 
@@ -17,7 +17,8 @@ Total human touchpoints: 2–3 for a simple paper. You review, Claude does the r
 ### Prerequisites
 
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) (CLI)
-- A Gemini API key for PDF extraction — get one at [Google AI Studio](https://aistudio.google.com/apikey)
+- A paper to replicate (PDF or markdown)
+- *(Optional but recommended)* A Gemini API key for high-quality PDF extraction — free at [Google AI Studio](https://aistudio.google.com/apikey)
 
 ### Setup
 
@@ -27,32 +28,33 @@ Total human touchpoints: 2–3 for a simple paper. You review, Claude does the r
    cd repliclaude
    ```
 
-2. **Create a `.env` file** with your API key:
-   ```
-   GEMINI_API_KEY=your_key_here
-   ```
-
-3. **Set up Python** (one time):
+2. **Set up Python** (one time):
    ```bash
    python3 -m venv .venv
    .venv/bin/pip install -r requirements.txt
    ```
 
-4. **Drop your paper** as `publication.pdf` in the project root
+3. **Provide your paper** — one of:
+   - Drop it as `publication.pdf` in the project root *(most common)*
+   - Or provide the paper content as a markdown file (e.g., `publication.md`)
 
-5. **Start Claude Code:**
+4. *(Optional)* **Add a Gemini API key** for best PDF extraction. Create a `.env` file:
+   ```
+   GEMINI_API_KEY=your_key_here
+   ```
+   Without this, Claude will use a local extraction tool or ask you to provide the paper as markdown. It still works — Gemini just does a better job with tables, figures, and equations.
+
+5. **Start Claude Code and go:**
    ```bash
    claude
    ```
-
-6. **Say:** "Replicate this paper"
-
-That's it. Claude reads the framework, extracts the PDF, and runs the full pipeline.
+   Claude will detect what you've provided and guide you from there.
+   Or just say: **"Replicate this paper"**
 
 ## How It Works
 
 ```
- publication.pdf
+ paper (PDF or markdown)
       │
       ▼
   [1] UNDERSTAND ──→ brief.md + targets.json
@@ -70,9 +72,9 @@ See [`FRAMEWORK.md`](FRAMEWORK.md) for the detailed operating manual.
 ## Project Structure
 
 ```
-├── CLAUDE.md              ← Claude Code reads this automatically
-├── FRAMEWORK.md           ← Full pipeline operating manual
-├── publication.pdf        ← YOUR PAPER GOES HERE
+repliclaude/
+├── CLAUDE.md              ← Claude reads this automatically on startup
+├── FRAMEWORK.md           ← Detailed pipeline operating manual
 ├── replic.py              ← Git checkpoint/tag/status tool
 ├── requirements.txt       ← Python dependencies
 ├── templates/
@@ -81,8 +83,16 @@ See [`FRAMEWORK.md`](FRAMEWORK.md) for the detailed operating manual.
 │   └── synthesize.md      ← Phase 3 sub-agent prompt
 └── tools/
     ├── run.sh             ← Python venv wrapper (always use this)
-    ├── extract_pdf_gemini.py  ← PDF → markdown via Gemini
-    └── extract_pdf.py     ← PDF → markdown via pymupdf (fallback)
+    ├── extract_pdf_gemini.py  ← PDF → markdown via Gemini (best quality)
+    └── extract_pdf.py     ← PDF → markdown via pymupdf (local fallback)
+```
+
+After you provide a paper, Claude creates these directories as it works:
+```
+├── publication.pdf        ← your paper (or publication.md)
+├── understand/            ← Phase 1 outputs (brief, targets)
+├── replicate/             ← Phase 2 outputs (code, data, results)
+└── report/                ← Phase 3 output (replication report)
 ```
 
 ## What Makes a Good Paper for This
