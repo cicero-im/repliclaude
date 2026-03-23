@@ -1,0 +1,121 @@
+{
+  "summary": {
+    "total_comparisons": 18,
+    "MATCH": 14,
+    "CLOSE": 4,
+    "DISCREPANT": 0,
+    "N/A": 0
+  },
+  "table_4": {
+    "CA-AAD-AAD-AAD-AAD-AAD": {
+      "cost_replicated": 191449.0,
+      "cost_target": 196356,
+      "cost_pct_diff": -2.5,
+      "cost_status": "CLOSE",
+      "qaly_replicated": 12.3227,
+      "qaly_target": 12.31,
+      "qaly_pct_diff": 0.1,
+      "qaly_status": "MATCH"
+    },
+    "CA-AAD-AAD-AAD-CA-CA": {
+      "cost_replicated": 192283.0,
+      "cost_target": 197164,
+      "cost_pct_diff": -2.48,
+      "cost_status": "CLOSE",
+      "qaly_replicated": 12.4336,
+      "qaly_target": 12.51,
+      "qaly_pct_diff": -0.61,
+      "qaly_status": "MATCH"
+    },
+    "CA-AAD-AAD-CA-CA-CA": {
+      "cost_replicated": 193298.0,
+      "cost_target": 197562,
+      "cost_pct_diff": -2.16,
+      "cost_status": "CLOSE",
+      "qaly_replicated": 12.4839,
+      "qaly_target": 12.54,
+      "qaly_pct_diff": -0.45,
+      "qaly_status": "MATCH"
+    },
+    "CA-AAD-CA-CA-CA-CA": {
+      "cost_replicated": 194386.0,
+      "cost_target": 198106,
+      "cost_pct_diff": -1.88,
+      "cost_status": "MATCH",
+      "qaly_replicated": 12.5131,
+      "qaly_target": 12.55,
+      "qaly_pct_diff": -0.29,
+      "qaly_status": "MATCH"
+    },
+    "CA-CA-CA-CA-CA-CA": {
+      "cost_replicated": 195521.0,
+      "cost_target": 198556,
+      "cost_pct_diff": -1.53,
+      "cost_status": "MATCH",
+      "qaly_replicated": 12.5335,
+      "qaly_target": 12.56,
+      "qaly_pct_diff": -0.21,
+      "qaly_status": "MATCH"
+    }
+  },
+  "table_5": {
+    "AAD-AAD-AAD-AAD-AAD-CA": {
+      "cost_replicated": 199298.0,
+      "cost_target": 201908,
+      "cost_pct_diff": -1.29,
+      "cost_status": "MATCH",
+      "qaly_replicated": 11.9731,
+      "qaly_target": 12.29,
+      "qaly_pct_diff": -2.58,
+      "qaly_status": "CLOSE"
+    },
+    "AAD-AAD-AAD-CA-CA-CA": {
+      "cost_replicated": 200086.0,
+      "cost_target": 204051,
+      "cost_pct_diff": -1.94,
+      "cost_status": "MATCH",
+      "qaly_replicated": 12.4088,
+      "qaly_target": 12.5,
+      "qaly_pct_diff": -0.73,
+      "qaly_status": "MATCH"
+    },
+    "AAD-CA-AAD-CA-CA-CA": {
+      "cost_replicated": 201837.0,
+      "cost_target": 205064,
+      "cost_pct_diff": -1.57,
+      "cost_status": "MATCH",
+      "qaly_replicated": 12.4724,
+      "qaly_target": 12.53,
+      "qaly_pct_diff": -0.46,
+      "qaly_status": "MATCH"
+    },
+    "AAD-CA-CA-CA-CA-CA": {
+      "cost_replicated": 202813.0,
+      "cost_target": 205621,
+      "cost_pct_diff": -1.37,
+      "cost_status": "MATCH",
+      "qaly_replicated": 12.5063,
+      "qaly_target": 12.55,
+      "qaly_pct_diff": -0.35,
+      "qaly_status": "MATCH"
+    }
+  },
+  "key_results": {
+    "discounted_LY": {
+      "replicated": 14.78,
+      "target": 14.78,
+      "pct_diff": -0.03,
+      "status": "MATCH"
+    },
+    "undiscounted_LY": {
+      "replicated": 17.61,
+      "target": 17.6,
+      "pct_diff": 0.07,
+      "status": "MATCH"
+    },
+    "ca_first_avg_cost": 193923.0,
+    "ca_first_avg_qaly": 12.4734,
+    "aad_first_avg_cost": 201001.0,
+    "aad_first_avg_qaly": 12.3746
+  }
+}
