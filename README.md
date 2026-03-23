@@ -5,9 +5,9 @@
 
 ## Paper to be replicated:
 
-Camporeale E, Berger TE. Verification of the NOAA Space Weather Prediction Center solar flare forecast (1998–2024). Space Weather. 2025 Oct;23(10):e2025SW004546.
+Huygens S, Versteegh M, Hemels M, Linz D, Rienstra M, Yap S-C. The Cost Utility of Rhythm Control Treatment Sequences in Patients with Atrial Fibrillation: Anti-arrhythmic Drugs Versus Catheter Ablation. PharmacoEconomics. 2026.
 
-URL: https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2025SW004546
+DOI: https://doi.org/10.1007/s40273-026-01604-5
 
 Path of pdf: `/publication.pdf`
 
